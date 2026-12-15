@@ -11,6 +11,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <style>
+    .pay-modal{position:fixed;inset:0;background:rgba(3,6,11,.82);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px;z-index:100}
+    .pay-modal[hidden]{display:none}
+    .pay-card{background:#10151f;border:1px solid #263249;border-radius:20px;padding:28px;max-width:430px;width:100%;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+    .pay-card h2{margin:10px 0 8px;font-size:1.45rem}
+    .pay-card p{color:#8ea0ba;line-height:1.6;margin:0 0 18px}
+    .pay-close{position:absolute;top:14px;right:16px;background:none;border:0;color:#90a3bd;font-size:1.6rem;cursor:pointer}
+    .pay-amount{font-size:1.8rem;font-weight:800;color:#7cf7c5;margin:8px 0 18px}
+    .pay-card label{display:block;color:#b7c6da;font-size:.85rem;margin-bottom:8px;font-weight:600}
+    .pay-card input{width:100%;background:#0a1018;color:#edf2fb;border:1px solid #2a3852;border-radius:10px;padding:13px;margin-bottom:14px;font:inherit}
+    .pay-card .btn{width:100%}
+    .pay-msg{margin-top:14px!important;font-size:.92rem;min-height:22px}
+    .pay-steps{margin-top:16px;padding-top:16px;border-top:1px solid #263249;color:#7287a3;font-size:.85rem;line-height:1.7}
+    .pay-fallback{display:block;text-align:center;margin-top:14px;color:#8ea0ba;font-size:.85rem}
+  </style>
 </head>
 <body>
   <nav class="nav"><div class="container nav-inner">
@@ -60,7 +75,7 @@
               <li>Future strategy updates</li>
               <li>Priority support</li>
             </ul>
-            <a class="btn btn-primary" href="mailto:support@quantara.app?subject=Quantara%20Pro%20Access&body=Hi%20Quantara%2C%20I%20want%20to%20upgrade%20to%20Pro.%20My%20Deriv%20account%20email%20is%3A%20">Get Pro access</a>
+            <button class="btn btn-primary" data-plan="pro" type="button">Pay with M-Pesa</button>
           </div>
           <div class="plan">
             <h3>Lifetime</h3>
@@ -75,7 +90,7 @@
               <li>Priority support</li>
               <li class="muted">No monthly fees ever</li>
             </ul>
-            <a class="btn btn-secondary" href="mailto:support@quantara.app?subject=Quantara%20Lifetime%20Access&body=Hi%20Quantara%2C%20I%20want%20Lifetime%20access.%20My%20Deriv%20account%20email%20is%3A%20">Get lifetime</a>
+            <button class="btn btn-secondary" data-plan="lifetime" type="button">Pay with M-Pesa</button>
           </div>
         </div>
       </div>
@@ -103,6 +118,101 @@
       </div>
     </section>
   </main>
+
+  <div class="pay-modal" id="payModal" hidden>
+    <div class="pay-card">
+      <button class="pay-close" id="payClose" type="button" aria-label="Close">×</button>
+      <span class="tag">M-Pesa STK Push</span>
+      <h2 id="payTitle">Upgrade your access</h2>
+      <p id="payDesc">Enter the M-Pesa number you want to pay from. We’ll send a prompt to your phone.</p>
+      <div class="pay-amount" id="payAmount">KES 2,500</div>
+      <label for="payPhone">M-Pesa phone number</label>
+      <input id="payPhone" placeholder="0712345678" inputmode="numeric" autocomplete="tel">
+      <button class="btn btn-primary" id="paySubmit" type="button">Send payment prompt</button>
+      <p class="pay-msg" id="payMsg"></p>
+      <div class="pay-steps">1. Enter your M-Pesa number.<br>2. Approve the prompt on your phone.<br>3. Access unlocks automatically after confirmation.</div>
+      <a class="pay-fallback" id="payFallback" href="mailto:support@quantara.app">Manual payment instead</a>
+    </div>
+  </div>
+
   <footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 Quantara. All rights reserved.</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></span></div></div></footer>
+  <script>
+  (function(){
+    const prices={pro:'KES 2,500 / month',lifetime:'KES 12,000 once'};
+    const titles={pro:'Upgrade to Pro',lifetime:'Get Lifetime access'};
+    const modal=document.getElementById('payModal');
+    const phone=document.getElementById('payPhone');
+    const submit=document.getElementById('paySubmit');
+    const msg=document.getElementById('payMsg');
+    let currentPlan='pro';
+    let pollTimer=null;
+
+    function setMessage(text,color){msg.textContent=text;msg.style.color=color||'#8ea0ba';}
+    function open(plan){
+      currentPlan=plan;
+      clearInterval(pollTimer);
+      document.getElementById('payTitle').textContent=titles[plan];
+      document.getElementById('payAmount').textContent=prices[plan];
+      document.getElementById('payFallback').href='mailto:support@quantara.app?subject=Quantara '+plan+' access&body=Hi Quantara, I want to pay manually for '+plan+'. My phone number is: ';
+      phone.value='';
+      setMessage('');
+      submit.disabled=false;
+      submit.textContent='Send payment prompt';
+      modal.hidden=false;
+      setTimeout(()=>phone.focus(),50);
+    }
+    function close(){modal.hidden=true;clearInterval(pollTimer);}
+
+    document.querySelectorAll('[data-plan]').forEach(btn=>btn.addEventListener('click',()=>open(btn.dataset.plan)));
+    document.getElementById('payClose').addEventListener('click',close);
+    modal.addEventListener('click',e=>{if(e.target===modal)close();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
+
+    submit.addEventListener('click',async()=>{
+      const raw=phone.value.replace(/[^\d]/g,'');
+      if(!/^(?:\+?254|0)?7\d{8}$/.test(raw)){setMessage('Enter a valid Kenyan M-Pesa number, e.g. 0712345678','#ff9aaa');return;}
+      submit.disabled=true;
+      submit.textContent='Sending prompt…';
+      setMessage('Waiting for M-Pesa…');
+      try{
+        const res=await fetch('/api/mpesa-stk',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({plan:currentPlan,phone:raw,accountId:sessionStorage.getItem('deriv_account_id')||''})
+        });
+        const data=await res.json();
+        if(!res.ok){setMessage(data.error||'Could not start payment','#ff9aaa');submit.disabled=false;submit.textContent='Try again';return;}
+        setMessage(data.message||'Check your phone to approve the payment.','#7cf7c5');
+        submit.textContent='Waiting for payment…';
+        let attempts=0;
+        clearInterval(pollTimer);
+        pollTimer=setInterval(async()=>{
+          attempts++;
+          try{
+            const statusRes=await fetch('/api/mpesa-status?id='+encodeURIComponent(data.orderId));
+            const status=await statusRes.json();
+            if(status.status==='paid'){
+              clearInterval(pollTimer);
+              submit.textContent='Payment received ✓';
+              setMessage('Payment confirmed. Your '+(currentPlan==='pro'?'Pro':'Lifetime')+' access is active.','#7cf7c5');
+              localStorage.setItem('quantara_plan',currentPlan);
+              localStorage.setItem('quantara_order_ref',status.orderRef||'');
+            }else if(status.status==='failed'){
+              clearInterval(pollTimer);
+              submit.disabled=false;
+              submit.textContent='Try again';
+              setMessage(status.message||'Payment was not completed.','#ff9aaa');
+            }else if(attempts>60){
+              clearInterval(pollTimer);
+              submit.disabled=false;
+              submit.textContent='Check again';
+              setMessage('Still waiting. Approve the prompt on your phone, then try again.','#ffd76a');
+            }
+          }catch(e){}
+        },3000);
+      }catch(e){setMessage('Network error. Please try again.','#ff9aaa');submit.disabled=false;submit.textContent='Try again';}
+    });
+  })();
+  </script>
 </body>
 </html>
