@@ -1,36 +1,68 @@
-<!DOCTYPE html>
-<html>
-<head><title>Connecting...</title></head>
-<body style="background:#0a0c10;color:white;text-align:center;padding:50px;">
-<div>Connecting your Deriv account...</div>
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connecting to Deriv — Quantara</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body{margin:0;background:#07090d;color:#edf2fb;font-family:Inter,system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{background:#10151f;border:1px solid #1f2a3d;border-radius:20px;padding:36px;max-width:460px;width:100%;text-align:center}
+    .mark{width:54px;height:54px;border-radius:14px;margin:0 auto 18px;background:linear-gradient(135deg,#7cf7c5,#4aa8ff);display:grid;place-items:center;color:#061018;font-weight:900;font-size:1.4rem}
+    h1{font-size:1.3rem;margin:0 0 8px} p{color:#8ea0ba;margin:0;line-height:1.6}
+    .spinner{width:28px;height:28px;border:3px solid #1f2a3d;border-top-color:#7cf7c5;border-radius:50%;margin:18px auto 0;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}} .err{color:#ff9aaa;margin-top:14px} a{color:#7cf7c5}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="mark">Q</div>
+    <h1>Connecting your Deriv account</h1>
+    <p id="msg">Securely completing sign-in…</p>
+    <div class="spinner" id="spinner"></div>
+    <div class="err" id="err"></div>
+  </div>
 <script>
 (async () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const code = urlParams.get('code');
-    const state = urlParams.get('state');
-    const storedState = sessionStorage.getItem('oauth_state');
-    const codeVerifier = sessionStorage.getItem('pkce_code_verifier');
+  const urlParams = new URLSearchParams(window.location.search);
+  const code = urlParams.get('code');
+  const state = urlParams.get('state');
+  const storedState = sessionStorage.getItem('oauth_state');
+  const codeVerifier = sessionStorage.getItem('pkce_code_verifier');
 
-    if (!code || !codeVerifier || state !== storedState) {
-        document.body.innerHTML = '<h3>Invalid OAuth response. Please try again.</h3>';
-        return;
-    }
+  function fail(msg) {
+    document.getElementById('spinner').style.display = 'none';
+    document.getElementById('msg').textContent = 'Connection could not be completed.';
+    document.getElementById('err').innerHTML = msg + ' <a href="/">Return home</a>';
+  }
 
+  if (!code || !codeVerifier || state !== storedState) {
+    fail('Invalid or expired sign-in session. Please try connecting again.');
+    return;
+  }
+
+  try {
     const response = await fetch('/api/exchange', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code, codeVerifier })
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code, codeVerifier })
     });
     const data = await response.json();
 
     if (response.ok && data.access_token) {
-        sessionStorage.setItem('deriv_access_token', data.access_token);
-        sessionStorage.removeItem('oauth_state');
-        sessionStorage.removeItem('pkce_code_verifier');
-        window.location.href = '/';
+      sessionStorage.setItem('deriv_access_token', data.access_token);
+      sessionStorage.removeItem('oauth_state');
+      sessionStorage.removeItem('pkce_code_verifier');
+      const next = sessionStorage.getItem('post_login_redirect') || '/';
+      sessionStorage.removeItem('post_login_redirect');
+      window.location.href = next;
     } else {
-        document.body.innerHTML = `<h3>Error: ${data.error || 'Token exchange failed'}</h3>`;
+      fail(data.error || 'Token exchange failed.');
     }
+  } catch (e) {
+    fail('Network error. Please try again.');
+  }
 })();
 </script>
 </body>

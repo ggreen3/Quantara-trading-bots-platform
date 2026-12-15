@@ -28,7 +28,10 @@ export default async function handler(req, res) {
     const data = doc.data();
     let html;
     if (data.engine === 'math' || data.engine === 'super') {
-      html = '<!doctype html><html><head><title>' + String(data.name || id).replace(/</g, '&lt;') + '</title></head><body>' +
+      html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#07090d"><title>' + String(data.name || id).replace(/</g, '&lt;') + ' — Quantara</title>' +
+        '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
+        '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">' +
+        '<link rel="stylesheet" href="/bot-styles.css"></head><body>' +
         '<script>window.__QUANTARA_BOT_ID__=' + JSON.stringify(data.engine === 'super' ? 'super' : id) + ';</script>' +
         '<script src="/math-engine.js"></script><script src="/math-ui.js"></script></body></html>';
     } else {

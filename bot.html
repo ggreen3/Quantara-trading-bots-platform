@@ -1,34 +1,72 @@
-<!DOCTYPE html>
-<html>
-<head><title>Quantara Bot</title><style>body{background:#0a0c10;color:white;text-align:center;padding:50px;}</style></head>
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantara Bot — Math-Driven Deriv Trading</title>
+  <meta name="description" content="Run a transparent math-driven trading strategy on Deriv with Quantara. Real-time controls, trailing stake sizing, and TP/SL targets.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#07090d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='8' width='32' height='32' fill='%2310151f'/%3E%3Ctext x='16' y='22' font-size='20' text-anchor='middle' fill='%237cf7c5' font-family='Arial Black,Arial,sans-serif'%3EQ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body{margin:0;background:#07090d;color:#edf2fb;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+    .loading-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .loading-card{background:#10151f;border:1px solid #1f2a3d;border-radius:20px;padding:36px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+    .mark{width:54px;height:54px;border-radius:14px;margin:0 auto 18px;background:linear-gradient(135deg,#7cf7c5,#4aa8ff);display:grid;place-items:center;color:#061018;font-weight:900;font-size:1.4rem}
+    h1{font-size:1.35rem;margin:0 0 8px;letter-spacing:-.02em}
+    p{color:#8ea0ba;margin:0;line-height:1.6}
+    .spinner{width:28px;height:28px;border:3px solid #1f2a3d;border-top-color:#7cf7c5;border-radius:50%;margin:18px auto 0;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .err{color:#ff9aaa;margin-top:14px;font-size:.92rem;word-break:break-word}
+    a{color:#7cf7c5}
+  </style>
+</head>
 <body>
-<div id="loader">Loading bot...</div>
+<div class="loading-wrap" id="loader">
+  <div class="loading-card">
+    <div class="mark">Q</div>
+    <h1 id="loadTitle">Loading your bot</h1>
+    <p id="loadMsg">Securing connection and preparing your strategy workspace…</p>
+    <div class="spinner" id="spinner"></div>
+    <div class="err" id="err"></div>
+  </div>
+</div>
 <script>
 (async () => {
-    const params = new URLSearchParams(location.search);
-    const botId = params.get('id');
-    const token = sessionStorage.getItem('deriv_access_token');
-    if (!token) {
-        alert('Please connect your Deriv account first.');
-        location.href = '/';
-        return;
-    }
-    try {
-        const res = await fetch(`/api/bot-content?id=${botId}`, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-                'X-Deriv-Account-Id': sessionStorage.getItem('deriv_account_id') || '',
-                'X-Deriv-Balance': sessionStorage.getItem('deriv_balance') || '0'
-            }
-        });
-        if (!res.ok) throw new Error(await res.text());
-        const html = await res.text();
-        document.open();
-        document.write(html);
-        document.close();
-    } catch (err) {
-        document.getElementById('loader').innerHTML = `<h3>Error: ${err.message}</h3>`;
-    }
+  const params = new URLSearchParams(location.search);
+  const botId = params.get('id') || 'super-bot';
+  const token = sessionStorage.getItem('deriv_access_token');
+  document.getElementById('loadTitle').textContent = botId === 'super-bot' ? 'Loading Super Bot' : 'Loading strategy';
+  if (!token) {
+    sessionStorage.setItem('post_login_redirect', location.pathname + location.search);
+    document.getElementById('spinner').style.display = 'none';
+    document.getElementById('loadMsg').innerHTML = 'Connect your Deriv account to run this bot.';
+    document.getElementById('err').innerHTML = '<a href="/">Go to Quantara and connect →</a>';
+    setTimeout(() => { location.href = '/'; }, 1200);
+    return;
+  }
+  try {
+    const res = await fetch(`/api/bot-content?id=${encodeURIComponent(botId)}`, {
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'X-Deriv-Account-Id': sessionStorage.getItem('deriv_account_id') || '',
+        'X-Deriv-Balance': sessionStorage.getItem('deriv_balance') || '0'
+      }
+    });
+    if (!res.ok) throw new Error(await res.text());
+    const html = await res.text();
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (err) {
+    document.getElementById('spinner').style.display = 'none';
+    document.getElementById('loadMsg').textContent = 'We could not load this bot.';
+    document.getElementById('err').textContent = err.message + ' — ';
+    const a = document.createElement('a'); a.href = '/'; a.textContent = 'Back to home'; document.getElementById('err').appendChild(a);
+  }
 })();
 </script>
 </body>

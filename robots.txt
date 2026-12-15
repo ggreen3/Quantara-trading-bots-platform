@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://quantara-trading-bots-platform.vercel.app/sitemap.xml
