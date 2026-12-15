@@ -482,7 +482,18 @@
 
     (function init() {
       const ref = new URLSearchParams(location.search).get('ref');
-      if (ref) localStorage.setItem('quantara_ref', ref);
+      if (ref) {
+        localStorage.setItem('quantara_ref', ref);
+        const logKey = 'quantara_ref_logged_' + ref;
+        if (!sessionStorage.getItem(logKey)) {
+          sessionStorage.setItem(logKey, '1');
+          fetch('/api/referral', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code: ref.slice(0, 64), landing: location.pathname })
+          }).catch(() => {});
+        }
+      }
       applyModeUI();
       const token = sessionStorage.getItem('deriv_access_token');
       if (token) fetchAccountInfo(token); else setConnectedUI(false);
