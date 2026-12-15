@@ -46,7 +46,7 @@ export default async function handler(req, res) {
     const bridgeScript = `<script>window.__QUANTARA__=${JSON.stringify(config)};</script><script src="/bridge.js"></script>`;
     html = html.replace('</head>', bridgeScript + '</head>');
 
-    const allowed = ['localhost', '127.0.0.1', process.env.VERCEL_URL].filter(Boolean);
+    const allowed = ['localhost', '127.0.0.1', process.env.VERCEL_URL, 'quantara-trading-bots-platform.vercel.app', process.env.ALLOWED_DOMAIN].filter(Boolean);
     if (allowed.length) {
       const domainLock = `<script>if(!${JSON.stringify(allowed)}.includes(location.hostname)){document.body.innerHTML='<h1>Unauthorized</h1>';throw new Error('Domain not allowed');}</script>`;
       html = html.replace('</head>', domainLock + '</head>');

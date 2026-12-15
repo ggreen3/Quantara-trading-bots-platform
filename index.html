@@ -16,6 +16,7 @@
   <meta name="twitter:title" content="Quantara — Math-Driven Deriv Trading Bots">
   <meta name="twitter:description" content="Run transparent math strategies on Deriv with real risk controls. Start free on demo.">
   <meta name="theme-color" content="#07090d">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -46,6 +47,7 @@
         <a href="#how">How it works</a>
         <a href="/pricing.html">Pricing</a>
         <a href="/about.html">About</a>
+        <a href="/refer.html">Referrals</a>
         <a href="#faq">FAQ</a>
       </div>
       <div class="nav-actions">
@@ -262,6 +264,7 @@
           <a href="#bots">Bot library</a>
           <a href="/pricing.html">Pricing</a>
           <a href="/about.html">About</a>
+          <a href="/refer.html">Referrals</a>
           <a href="#faq">FAQ</a>
         </div>
         <div>
@@ -334,14 +337,12 @@
         btn.textContent = account.accountType + ' · ' + account.currency + ' ' + account.balance;
         btn.style.background = '#1f3a2f'; btn.style.color = '#7cf7c5'; btn.style.border = '1px solid rgba(124,247,197,.35)';
         hero.textContent = 'Open Super Bot';
-        hero.onclick = () => location.href = '/bot.html?id=super-bot';
         document.getElementById('heroBalance').textContent = account.currency + ' ' + Number(account.balance).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
         document.getElementById('heroBalanceSub').textContent = account.accountType;
       } else {
         btn.textContent = 'Connect Deriv';
         btn.style.background = ''; btn.style.color = ''; btn.style.border = '';
         hero.textContent = 'Start free on demo';
-        hero.onclick = connectDeriv;
       }
     }
 
@@ -480,6 +481,8 @@
     document.getElementById('botSearch').addEventListener('input', renderBots);
 
     (function init() {
+      const ref = new URLSearchParams(location.search).get('ref');
+      if (ref) localStorage.setItem('quantara_ref', ref);
       applyModeUI();
       const token = sessionStorage.getItem('deriv_access_token');
       if (token) fetchAccountInfo(token); else setConnectedUI(false);

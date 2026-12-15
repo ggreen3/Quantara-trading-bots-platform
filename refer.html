@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Referrals — Quantara</title>
+  <meta name="description" content="Share Quantara with your trading community. Track your referral link and bring more traders to transparent, math-driven Deriv bots.">
+  <link rel="canonical" href="https://quantara-trading-bots-platform.vercel.app/refer.html">
+  <meta name="robots" content="index,follow"><meta name="theme-color" content="#07090d">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="nav"><div class="container nav-inner">
+    <a class="brand" href="/"><div class="brand-mark">Q</div><span>Quantara<em>.</em></span></a>
+    <div class="nav-links"><a href="/#bots">Bots</a><a href="/pricing.html">Pricing</a><a href="/about.html">About</a></div>
+    <div class="nav-actions"><a class="btn btn-primary btn-sm" href="/">Connect Deriv</a></div>
+  </div></nav>
+  <main>
+    <section class="hero" style="padding:72px 0 28px"><div class="container" style="max-width:880px">
+      <span class="pill" style="margin-bottom:18px"><span class="dot"></span>Grow with Quantara</span>
+      <h1 style="max-width:880px">Share the tools. <span class="grad">Grow the community.</span></h1>
+      <p class="lead">Send your link to traders, Telegram groups, YouTube audiences, or friends. Every new user lands on Quantara with your referral code attached.</p>
+    </div></section>
+    <section class="section" style="padding-top:16px"><div class="container" style="max-width:860px">
+      <div class="panel" style="background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px">
+        <div class="panel-title" style="color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;margin-bottom:14px">Your referral link</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input id="refLink" readonly style="flex:1;min-width:280px;background:#0a1018;color:#edf2fb;border:1px solid #2a3852;border-radius:10px;padding:12px">
+          <button class="btn btn-primary" id="copyBtn">Copy link</button>
+        </div>
+        <p style="color:#8ea0ba;margin-top:14px;font-size:.92rem">Your code is saved in this browser. When someone opens your link, Quantara stores the referral code for attribution.</p>
+      </div>
+      <div class="features" style="grid-template-columns:1fr 1fr;margin-top:22px">
+        <div class="feature"><div class="ficon">↗</div><h3>Share anywhere</h3><p>Telegram, WhatsApp, TikTok bio, YouTube description, or your own site. Your link always points to Quantara.</p></div>
+        <div class="feature"><div class="ficon">◎</div><h3>Bring users to tools</h3><p>More traders means more activity on the platform, more community proof, and more long-term value for everyone.</p></div>
+      </div>
+      <p class="disclaimer" style="margin-top:26px">Referral attribution is stored locally in this browser in the current implementation. Payout rules, if any, will be published separately.</p>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 Quantara. All rights reserved.</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></span></div></div></footer>
+<script>
+(function(){
+  var code=localStorage.getItem('quantara_my_ref');
+  if(!code){code='Q'+(Date.now().toString(36)+Math.random().toString(36).slice(2,7)).toUpperCase();localStorage.setItem('quantara_my_ref',code);}
+  var link=location.origin+'/?ref='+encodeURIComponent(code);
+  var input=document.getElementById('refLink');input.value=link;
+  document.getElementById('copyBtn').onclick=function(){input.select();document.execCommand('copy');this.textContent='Copied ✓';setTimeout(()=>{this.textContent='Copy link';},1600);};
+})();
+</script>
+</body>
+</html>

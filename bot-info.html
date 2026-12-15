@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deriv Trading Bot — Quantara</title>
+  <meta name="description" content="Explore transparent, math-driven Deriv trading bots by Quantara. See the strategy logic, risk controls, and launch the bot on demo.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://quantara-trading-bots-platform.vercel.app/bot-info.html">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="Quantara">
+  <meta property="og:title" content="Deriv Trading Bot — Quantara"><meta property="og:description" content="Transparent, math-driven Deriv trading strategy with real risk controls.">
+  <meta name="theme-color" content="#07090d">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav class="nav"><div class="container nav-inner">
+    <a class="brand" href="/"><div class="brand-mark">Q</div><span>Quantara<em>.</em></span></a>
+    <div class="nav-links"><a href="/#bots">Bots</a><a href="/#how">How it works</a><a href="/pricing.html">Pricing</a><a href="/about.html">About</a><a href="/#faq">FAQ</a></div>
+    <div class="nav-actions"><a class="btn btn-primary btn-sm" href="/">Connect Deriv</a></div>
+  </div></nav>
+  <main>
+    <section class="hero" style="padding:68px 0 28px">
+      <div class="container">
+        <span class="pill" style="margin-bottom:18px"><span class="dot"></span>Math strategy</span>
+        <h1 id="pageTitle" style="max-width:900px">Quantara Deriv Trading Bot</h1>
+        <p class="lead" id="pageLead" style="max-width:760px">A transparent, rule-based strategy built for Deriv. See what it trades, why it trades, and launch it with real risk controls.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" id="launchBtn" href="/">Launch on demo</a>
+          <a class="btn btn-secondary" href="/#bots">Browse all 20 bots</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:16px">
+      <div class="container">
+        <div class="features" style="grid-template-columns:repeat(3,1fr)">
+          <div class="feature"><div class="ficon">∑</div><h3>Transparent rules</h3><p id="logic">Every trade follows explicit math, not a black box. Signals and reasons appear live in the bot workspace.</p></div>
+          <div class="feature"><div class="ficon">%</div><h3>Trailing stake</h3><p>Set min and max stake as a percentage of your live balance. Sizing adapts as your account changes.</p></div>
+          <div class="feature"><div class="ficon">⛨</div><h3>Automatic targets</h3><p>Set take-profit and stop-loss as multiples of your starting balance. On target, all open trades close.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:12px">
+      <div class="container">
+        <div class="section-head"><span class="tag">Strategy profile</span><h2 id="profileTitle">Built for controlled execution.</h2></div>
+        <div style="background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;max-width:900px">
+          <p id="profileBody" style="color:#b7c6da;font-size:1rem;line-height:1.75"></p>
+          <div class="hero-meta" style="margin-top:20px">
+            <span><i>✓</i> Deriv OAuth</span><span><i>✓</i> Demo-first testing</span><span><i>✓</i> Live activity log</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:12px">
+      <div class="container">
+        <div class="cta-band">
+          <div><span class="tag">Ready to test?</span><h2>Run this strategy on your Deriv demo.</h2><p>Connect in seconds, set your risk, and watch every signal in real time.</p></div>
+          <a class="btn btn-primary" id="launchBtn2" href="/">Launch bot</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container"><div class="footer-bottom"><span>© 2026 Quantara. All rights reserved.</span><span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></span></div>
+  <p class="disclaimer">Risk warning: Trading derivatives involves significant risk. Quantara does not guarantee profits or provide financial advice.</p></div></footer>
+<script>
+(function(){
+  var params=new URLSearchParams(location.search);
+  var id=params.get('id')||'super-bot';
+  var M={
+    'super-bot':{name:'Super Bot — All Math Strategies',desc:'Run all 20 Quantara math strategies at once on a single Deriv connection across seven markets, with one global risk framework.',body:'The Super Bot is the flagship Quantara engine. It streams multiple synthetic and derived markets at once, evaluates every tick against 20 named math strategies, and executes signals under global controls: minimum and maximum stake percentages, per-strategy cooldown, global spacing, take-profit and stop-loss multiples, and automatic position closing when a target is reached.'},
+    'rise-fall-bot':{name:'Rise/Fall Momentum',desc:'Short-term directional momentum using three-tick pressure on volatility indices.',body:'Rise/Fall Momentum watches consecutive tick direction and enters when short momentum crosses a defined threshold. It is designed for fast, controlled demo testing on R_100 and similar synthetic markets.'},
+    'v10-bot':{name:'R10 Streak Reversal',desc:'Mean-reversion strategy that fades exhausted streaks on R_10.',body:'R10 Streak Reversal looks for extended up or down streaks and takes the opposite side when exhaustion conditions align. It is a disciplined counter-trend strategy with clear signal reasons.'},
+    'trading-bot':{name:'Core EMA Cross',desc:'Classic fast/slow EMA crossover trend strategy.',body:'Core EMA Cross follows trend changes using two exponential moving averages. A bullish crossover signals a CALL; a bearish crossover signals a PUT.'},
+    'trading-bot-multi':{name:'Multi-Timeframe EMA',desc:'EMA agreement across multiple windows for higher-conviction entries.',body:'Multi-Timeframe EMA requires short and medium EMA views to align before trading, reducing noise compared with a single crossover.'},
+    'trading-bot-pro':{name:'RSI Reversion Pro',desc:'RSI exhaustion strategy for controlled mean-reversion trades.',body:'RSI Reversion Pro trades oversold and overbought conditions on R_100, using a strict RSI threshold to avoid vague discretionary entries.'},
+    'trading-bot-max':{name:'Bollinger Breakout Max',desc:'Volatility expansion strategy using Bollinger Band dynamics.',body:'Bollinger Breakout Max watches price action around volatility bands and enters when expansion conditions confirm a directional move.'},
+    'advanced-ai-bot':{name:'Multi-Signal Consensus',desc:'Consensus engine that trades only when multiple math signals agree.',body:'Despite its legacy name, this bot is now a pure math consensus system. It combines trend, momentum, and mean-reversion signals and trades when enough agree.'},
+    'autonomous-ai-trader':{name:'ATR Trend Engine',desc:'Volatility-normalized trend following using ATR-style ranges.',body:'ATR Trend Engine measures recent range expansion and enters when directional movement exceeds a volatility-normalized threshold.'},
+    'quad-ai-trader':{name:'Quad Math Consensus',desc:'Four-signal voting model for balanced entries.',body:'Quad Math Consensus evaluates four independent math views and enters only when the vote reaches a defined consensus threshold.'},
+    'quad-ai-trader-v2':{name:'Quad Momentum v2',desc:'Momentum-weighted quad model tuned for faster markets.',body:'Quad Momentum v2 weights recent velocity more heavily than slower indicators, making it suitable for quicker synthetic index moves.'},
+    'quad-risk-aware':{name:'Risk-Aware Streak',desc:'Streak-aware strategy that reduces entries after loss clusters.',body:'Risk-Aware Streak tracks recent outcomes and backs off after adverse streaks, adding a behavioral risk filter to the math signal.'},
+    'quad-risk-diverse':{name:'Diverse Indicator Vote',desc:'Diversified indicator voting to reduce single-signal bias.',body:'Diverse Indicator Vote combines several unrelated indicators so one noisy signal cannot dominate the trade decision.'},
+    'triple-ai-consensus':{name:'Triple Math Consensus',desc:'Three-indicator confirmation for conservative entries.',body:'Triple Math Consensus requires confirmation across trend, momentum, and volatility views before placing a contract.'},
+    'grok-multimarket':{name:'Multi-Market Momentum',desc:'Momentum scanning across multiple synthetic markets.',body:'Multi-Market Momentum scans several indices simultaneously and trades the strongest directional signals under global risk limits.'},
+    'grok-multimarket-v2':{name:'Multi-Market Breakout',desc:'Breakout scanner for fast multi-market moves.',body:'Multi-Market Breakout watches several markets for volatility expansion and enters when breakout conditions are confirmed.'},
+    'grok-deriv-engine':{name:'Tick Velocity Engine',desc:'Velocity-based strategy reacting to real-time tick speed shifts.',body:'Tick Velocity Engine measures how quickly price is moving over short windows and enters when velocity crosses a defined threshold.'},
+    'ttt-fullmarket':{name:'Full-Market Trend',desc:'Full-market trend follower for sustained directional moves.',body:'Full-Market Trend uses longer-window trend structure to ride sustained moves while filtering short noise.'},
+    'ttt-milli':{name:'Milli Scalper',desc:'Precision short-horizon scalper for quick controlled trades.',body:'Milli Scalper enters on very short tick sequences and is designed for fast demo testing with tight risk controls.'},
+    'legacy-bot':{name:'Classic Martingale',desc:'Classic martingale structure with explicit rules and risk controls.',body:'Classic Martingale uses stepped stake progression after losses. It is intended for experienced traders who understand the elevated risk of progression systems.'},
+    'legacy-bot-v2':{name:'Classic Grid',desc:'Classic grid logic with stepped entries.',body:'Classic Grid places structured entries across defined price levels. It is best used on demo to understand grid behavior before real trading.'}
+  };
+  var m=M[id]||{name:'Quantara Math Strategy',desc:'A transparent, rule-based Deriv trading strategy.',body:'This strategy uses explicit math rules and Quantara risk controls. Launch it on demo to see live signals and reasons.'};
+  document.title=m.name+' — Quantara Deriv Bot';
+  var d=document.querySelector('meta[name=description]'); if(d)d.setAttribute('content',m.desc+' Start free on demo with Quantara.');
+  var og=document.querySelector('meta[property="og:title"]'); if(og)og.setAttribute('content',m.name+' — Quantara');
+  var ogd=document.querySelector('meta[property="og:description"]'); if(ogd)ogd.setAttribute('content',m.desc);
+  var can=document.querySelector('link[rel=canonical]'); if(can)can.setAttribute('href','https://quantara-trading-bots-platform.vercel.app/bot-info.html?id='+encodeURIComponent(id));
+  document.getElementById('pageTitle').textContent=m.name;
+  document.getElementById('pageLead').textContent=m.desc;
+  document.getElementById('profileTitle').textContent=m.name+' strategy profile';
+  document.getElementById('profileBody').textContent=m.body;
+  document.getElementById('logic').textContent=m.body;
+  var launch='/bot.html?id='+encodeURIComponent(id);
+  document.getElementById('launchBtn').href=launch;
+  document.getElementById('launchBtn2').href=launch;
+})();
+</script>
+</body>
+</html>
